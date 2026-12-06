@@ -316,7 +316,7 @@ const RUNTIME = '<script>\n/* Prerender-Laufzeit: jede Unterseite ist eine eigen
   '})();\n</script>\n';
 
 // ---------- 7) Eine Seite zusammenbauen ----------
-const HERO_PRELOAD_RE = /<link rel="preload" href="([^"]+)" as="image">\s*/g;
+const HERO_PRELOAD_RE = /<link rel="preload" href="([^"]+)" as="image"[^>]*>\s*/g;
 const LOGO_VAR_RE = /(--logo-[a-z0-9-]+:)url\((['"]?)data:image\/[^)'"]+\2\)/g;
 
 function pruneImageMap(bodyEnd, sec) {
