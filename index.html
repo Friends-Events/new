@@ -336,7 +336,8 @@ a{text-decoration:none}
 .form-box h3{font-size:1.15rem;font-weight:900;color:var(--dk);margin-bottom:.4rem}
 .form-box p{font-size:.83rem;color:var(--mu);margin-bottom:1.5rem}
 .form-section-lbl{font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;color:var(--dk);margin-top:.4rem}
-.fi-lbl{font-size:.75rem;font-weight:700;color:var(--mu);margin-bottom:.35rem}
+.fi-lbl{display:block;font-size:.75rem;font-weight:700;color:var(--mu);margin-bottom:.35rem}
+.hp-field{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;overflow:hidden}
 .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .radio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .radio-grid-2{display:flex;flex-direction:column;gap:.6rem}
@@ -4041,50 +4042,52 @@ a.usp-cta{text-decoration:none}
         <h3>Anfrage senden</h3>
         <p>Fülle das Formular aus, wir melden uns in der Regel innerhalb von 2 Stunden. Schnell, persönlich, unkompliziert.</p>
         <form id="contactForm" class="fg" onsubmit="return handleSubmit(event)" novalidate>
+          <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="fr2">
             <div>
-              <input class="fi" type="text" id="f-vorname" placeholder="Vorname *" data-required="true">
+              <label class="fi-lbl" for="f-vorname">Vorname *</label>
+              <input class="fi" type="text" id="f-vorname" data-required="true" autocomplete="given-name">
               <div class="fi-err">Bitte fülle dieses Feld aus.</div>
             </div>
             <div>
-              <input class="fi" type="text" id="f-nachname" placeholder="Nachname *" data-required="true">
+              <label class="fi-lbl" for="f-nachname">Nachname *</label>
+              <input class="fi" type="text" id="f-nachname" data-required="true" autocomplete="family-name">
               <div class="fi-err">Bitte fülle dieses Feld aus.</div>
             </div>
           </div>
-          <input class="fi" type="text" placeholder="Name des Unternehmens (optional)">
+          <div>
+            <label class="fi-lbl" for="f-firma">Unternehmen (optional)</label>
+            <input class="fi" type="text" id="f-firma" autocomplete="organization">
+          </div>
           <div class="fr2">
             <div>
-              <input class="fi" type="email" id="f-email" placeholder="E-Mail-Adresse *" data-required="true" data-email="true">
+              <label class="fi-lbl" for="f-email">E-Mail-Adresse *</label>
+              <input class="fi" type="email" id="f-email" placeholder="name@beispiel.de" data-required="true" data-email="true" autocomplete="email" inputmode="email">
               <div class="fi-err">Bitte gib eine gültige E-Mail-Adresse ein.</div>
             </div>
             <div>
-              <input class="fi" type="tel" placeholder="Telefonnummer (optional)">
+              <label class="fi-lbl" for="f-telefon">Telefonnummer (optional)</label>
+              <input class="fi" type="tel" id="f-telefon" placeholder="0152 12345678" autocomplete="tel" inputmode="tel">
             </div>
           </div>
 
-          <div class="form-section-lbl">Adresse</div>
-          <div>
-            <select class="fi" id="f-land" data-required="true">
-              <option value="" disabled selected>Land/Region wählen *</option>
-              <option>Deutschland</option>
-              <option>Österreich</option>
-              <option>Schweiz</option>
-            </select>
-            <div class="fi-err">Bitte wähle ein Land/Region aus.</div>
-          </div>
-          <div>
-            <input class="fi" type="text" id="f-adresse" placeholder="Adresse (Straße &amp; Hausnummer) *" data-required="true">
-            <div class="fi-err">Bitte fülle dieses Feld aus.</div>
-          </div>
+          <div class="form-section-lbl">Wo seid ihr zu Hause?</div>
+          <p class="mod-cat-hint" style="font-size:.82rem;color:var(--mu);margin:-.3rem 0 1rem">PLZ und Ort brauchen wir nur, um die Entfernung und die Lieferkosten zu berechnen.</p>
           <div class="fr2">
             <div>
-              <input class="fi" type="text" id="f-stadt" placeholder="Stadt *" data-required="true">
-              <div class="fi-err">Bitte fülle dieses Feld aus.</div>
+              <label class="fi-lbl" for="f-plz">Postleitzahl *</label>
+              <input class="fi" type="text" id="f-plz" placeholder="39108" data-required="true" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4,5}" maxlength="5">
+              <div class="fi-err">Bitte gib eine gültige Postleitzahl ein.</div>
             </div>
             <div>
-              <input class="fi" type="text" id="f-plz" placeholder="Postleitzahl *" data-required="true">
+              <label class="fi-lbl" for="f-stadt">Ort *</label>
+              <input class="fi" type="text" id="f-stadt" data-required="true" autocomplete="address-level2">
               <div class="fi-err">Bitte fülle dieses Feld aus.</div>
             </div>
+          </div>
+          <div>
+            <label class="fi-lbl" for="f-adresse">Straße &amp; Hausnummer (optional)</label>
+            <input class="fi" type="text" id="f-adresse" autocomplete="street-address">
           </div>
 
           <div class="form-section-lbl">Welche Module interessieren dich?</div>
@@ -4167,48 +4170,56 @@ a.usp-cta{text-decoration:none}
             </div></div>
           </div>
 
+          <div class="fi-err" id="err-module" style="margin:-.5rem 0 .8rem">Bitte wähle mindestens ein Modul aus.</div>
+
           <div class="form-section-lbl">Wetter-Garantie</div>
           <div class="radio-grid-2">
             <label class="check-item"><input type="checkbox" name="wettergarantie"><span>Sorglos-Paket (+20 €), bei schlechtem Wetter kostenlos bis 24h vorher stornieren</span></label>
           </div>
 
           <div class="form-section-lbl">Vermietungsoption</div>
-          <select class="fi" id="f-vermietung">
-            <option value="" disabled selected>Eine Option wählen</option>
-            <option value="selbstabholung">Selbstabholung</option>
-            <option value="lieferung-abholung">Lieferung &amp; Abholung</option>
-            <option value="rundum-sorglos">Lieferung, Auf- &amp; Abbau (Rundum-Sorglos)</option>
-            <option value="rundum-betreuung">Lieferung, Auf- &amp; Abbau + Betreuung</option>
-          </select>
+          <div>
+            <select class="fi" id="f-vermietung" data-required="true">
+              <option value="" disabled selected>Eine Option wählen *</option>
+              <option value="selbstabholung">Selbstabholung</option>
+              <option value="lieferung-abholung">Lieferung &amp; Abholung</option>
+              <option value="rundum-sorglos">Lieferung, Auf- &amp; Abbau (Rundum-Sorglos)</option>
+              <option value="rundum-betreuung">Lieferung, Auf- &amp; Abbau + Betreuung</option>
+            </select>
+            <div class="fi-err">Bitte wähle eine Vermietungsoption aus.</div>
+          </div>
 
           <div class="fr2">
             <div>
-              <div class="fi-lbl">Startdatum</div>
-              <input class="fi" type="date">
+              <label class="fi-lbl" for="f-start">Startdatum *</label>
+              <input class="fi" type="date" id="f-start" data-required="true">
+              <div class="fi-err">Bitte wähle ein Startdatum aus.</div>
             </div>
             <div>
-              <div class="fi-lbl">Enddatum</div>
-              <input class="fi" type="date">
+              <label class="fi-lbl" for="f-ende">Enddatum</label>
+              <input class="fi" type="date" id="f-ende">
+              <div class="fi-err">Das Enddatum darf nicht vor dem Startdatum liegen.</div>
             </div>
           </div>
           <div>
-            <div class="fi-lbl">Lieferadresse</div>
-            <input class="fi" type="text" placeholder="Straße, PLZ, Ort">
+            <label class="fi-lbl" for="f-lieferadresse">Lieferadresse (falls abweichend)</label>
+            <input class="fi" type="text" id="f-lieferadresse" placeholder="Straße, PLZ, Ort">
           </div>
           <div class="fr2">
             <div>
-              <div class="fi-lbl">Veranstaltungsbeginn</div>
-              <input class="fi" type="time">
+              <label class="fi-lbl" for="f-zeit-start">Veranstaltungsbeginn</label>
+              <input class="fi" type="time" id="f-zeit-start">
             </div>
             <div>
-              <div class="fi-lbl">Veranstaltungsende</div>
-              <input class="fi" type="time">
+              <label class="fi-lbl" for="f-zeit-ende">Veranstaltungsende</label>
+              <input class="fi" type="time" id="f-zeit-ende">
             </div>
           </div>
 
           <div class="form-section-lbl">Wie bist du auf uns aufmerksam geworden?</div>
-          <select class="fi" id="f-aufmerksam">
-            <option value="" disabled selected>Bitte auswählen</option>
+          <div>
+            <select class="fi" id="f-aufmerksam" data-required="true">
+            <option value="" disabled selected>Bitte auswählen *</option>
             <option>Google</option>
             <option>Instagram</option>
             <option>TikTok</option>
@@ -4218,9 +4229,11 @@ a.usp-cta{text-decoration:none}
             <option>Stadtfest / Event vor Ort gesehen</option>
             <option>KI-Assistent</option>
             <option>Sonstiges</option>
-          </select>
+            </select>
+            <div class="fi-err">Bitte wähle eine Option aus.</div>
+          </div>
 
-          <textarea class="fi" placeholder="Nachricht, für Fragen und Anmerkungen"></textarea>
+          <textarea class="fi" id="f-nachricht" placeholder="Nachricht, für Fragen und Anmerkungen"></textarea>
           <button class="btn-submit" type="submit">Anfrage senden</button>
           <p class="form-note">Mit dem Absenden akzeptierst du unsere Datenschutzerklärung.</p>
         </form>
@@ -4843,6 +4856,11 @@ function openCatFor(moduleValue){
 async function handleSubmit(e){
   e.preventDefault();
   const form = document.getElementById('contactForm');
+
+  // Spamschutz: unsichtbares Feld. Nur Bots füllen es aus.
+  const hp = document.getElementById('f-website');
+  if (hp && hp.value.trim() !== '') return false;
+
   let firstInvalid = null;
   let valid = true;
 
@@ -4868,10 +4886,42 @@ async function handleSubmit(e){
     }
   });
 
+  // PLZ-Format prüfen
+  const plzEl = document.getElementById('f-plz');
+  if (plzEl && plzEl.value.trim() !== '' && !/^[0-9]{4,5}$/.test(plzEl.value.trim())) {
+    valid = false;
+    plzEl.classList.add('err');
+    const plzErr = plzEl.parentElement.querySelector('.fi-err');
+    if (plzErr) plzErr.classList.add('show');
+    if (!firstInvalid) firstInvalid = plzEl;
+  }
+
+  // Mindestens ein Modul ausgewählt?
+  const modErr = document.getElementById('err-module');
+  const modAnz = form.querySelectorAll('input[name="module"]:checked').length;
+  if (modAnz === 0) {
+    valid = false;
+    if (modErr) modErr.classList.add('show');
+    if (!firstInvalid) firstInvalid = modErr;
+  } else if (modErr) {
+    modErr.classList.remove('show');
+  }
+
+  // Enddatum darf nicht vor dem Startdatum liegen
+  const startEl = document.getElementById('f-start');
+  const endeEl  = document.getElementById('f-ende');
+  if (startEl && endeEl && startEl.value && endeEl.value && endeEl.value < startEl.value) {
+    valid = false;
+    endeEl.classList.add('err');
+    const endErr = endeEl.parentElement.querySelector('.fi-err');
+    if (endErr) endErr.classList.add('show');
+    if (!firstInvalid) firstInvalid = endeEl;
+  }
+
   if (!valid) {
     if (firstInvalid) {
       firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
-      firstInvalid.focus();
+      if (firstInvalid.focus) firstInvalid.focus();
     }
     return false;
   }
@@ -4880,14 +4930,13 @@ async function handleSubmit(e){
   const vorname   = document.getElementById('f-vorname')   ? document.getElementById('f-vorname').value   : '';
   const nachname  = document.getElementById('f-nachname')  ? document.getElementById('f-nachname').value  : '';
   const email     = document.getElementById('f-email')     ? document.getElementById('f-email').value     : '';
-  const land      = document.getElementById('f-land')      ? document.getElementById('f-land').value      : '';
   const adresse   = document.getElementById('f-adresse')   ? document.getElementById('f-adresse').value   : '';
   const stadt     = document.getElementById('f-stadt')     ? document.getElementById('f-stadt').value     : '';
   const plz       = document.getElementById('f-plz')       ? document.getElementById('f-plz').value       : '';
-  const telefon   = form.querySelector('input[type="tel"]')  ? form.querySelector('input[type="tel"]').value  : '';
-  const firma     = form.querySelectorAll('.fi')[2]          ? form.querySelectorAll('.fi')[2].value          : '';
+  const telefon   = document.getElementById('f-telefon')   ? document.getElementById('f-telefon').value   : '';
+  const firma     = document.getElementById('f-firma')     ? document.getElementById('f-firma').value     : '';
   const vermietung = document.getElementById('f-vermietung') ? document.getElementById('f-vermietung').value : '';
-  const nachricht = form.querySelector('textarea')           ? form.querySelector('textarea').value           : '';
+  const nachricht = document.getElementById('f-nachricht') ? document.getElementById('f-nachricht').value : '';
 
   // Ausgewählte Module inkl. gewähltem Paket (z.B. "Kinderunterhaltung – Paket L")
   const moduleLabels = {
@@ -4931,15 +4980,13 @@ async function handleSubmit(e){
   });
 
   // Datum & Zeit
-  const datumFelder = form.querySelectorAll('input[type="date"]');
-  const startdatum  = datumFelder[0] ? datumFelder[0].value : '';
-  const enddatum    = datumFelder[1] ? datumFelder[1].value : '';
-  const zeitFelder  = form.querySelectorAll('input[type="time"]');
-  const zeitStart   = zeitFelder[0]  ? zeitFelder[0].value  : '';
-  const zeitEnde    = zeitFelder[1]  ? zeitFelder[1].value  : '';
+  const startdatum  = startEl ? startEl.value : '';
+  const enddatum    = endeEl  ? endeEl.value  : '';
+  const zeitStart   = document.getElementById('f-zeit-start') ? document.getElementById('f-zeit-start').value : '';
+  const zeitEnde    = document.getElementById('f-zeit-ende')  ? document.getElementById('f-zeit-ende').value  : '';
 
   // Lieferadresse
-  const lieferadresse = form.querySelector('input[placeholder="Straße, PLZ, Ort"]') ? form.querySelector('input[placeholder="Straße, PLZ, Ort"]').value : '';
+  const lieferadresse = document.getElementById('f-lieferadresse') ? document.getElementById('f-lieferadresse').value : '';
 
   // Wettergarantie
   const wettergarantie = form.querySelector('input[name="wettergarantie"]') ? (form.querySelector('input[name="wettergarantie"]').checked ? 'Ja (+20 €)' : 'Nein') : 'Nein';
@@ -4963,7 +5010,7 @@ async function handleSubmit(e){
   data.append('E-Mail',         email);
   data.append('Telefon',        telefon || '–');
   data.append('Firma',          firma   || '–');
-  data.append('Adresse',        adresse + ', ' + plz + ' ' + stadt + ', ' + land);
+  data.append('Adresse',        (adresse ? adresse + ', ' : '') + plz + ' ' + stadt);
   data.append('Module',         module.length ? module.join(', ') : '–');
   data.append('Vermietungsoption', vermietung || '–');
   data.append('Startdatum',     startdatum  || '–');
@@ -5005,6 +5052,38 @@ async function handleSubmit(e){
 
   return false;
 }
+
+// Startdatum frühestens heute, Enddatum frühestens Startdatum
+(function(){
+  function initDatumGrenzen(){
+    const heute = new Date().toISOString().split('T')[0];
+    const startEl = document.getElementById('f-start');
+    const endeEl  = document.getElementById('f-ende');
+    if (startEl) {
+      startEl.min = heute;
+      startEl.addEventListener('change', function(){
+        if (endeEl) endeEl.min = startEl.value || heute;
+      });
+    }
+    if (endeEl) endeEl.min = heute;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDatumGrenzen);
+  } else {
+    initDatumGrenzen();
+  }
+})();
+
+// Modul-Fehlermeldung ausblenden, sobald ein Modul gewählt wird
+document.addEventListener('change', function(e){
+  if (e.target && e.target.name === 'module') {
+    const modErr = document.getElementById('err-module');
+    const form = document.getElementById('contactForm');
+    if (modErr && form && form.querySelectorAll('input[name="module"]:checked').length > 0) {
+      modErr.classList.remove('show');
+    }
+  }
+});
 
 document.addEventListener('input', function(e){
   if (e.target.classList && e.target.classList.contains('fi') && e.target.classList.contains('err')) {
