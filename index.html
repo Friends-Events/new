@@ -4201,19 +4201,26 @@ a.usp-cta{text-decoration:none}
             </div>
           </div>
 
-          <div class="form-section-lbl">Wie bist du auf uns aufmerksam geworden?</div>
-          <select class="fi" id="f-aufmerksam">
-            <option value="" disabled selected>Bitte auswählen</option>
-            <option>Google</option>
-            <option>Instagram</option>
-            <option>TikTok</option>
-            <option>Facebook</option>
-            <option>Kleinanzeigen</option>
-            <option>Freunde &amp; Familie</option>
-            <option>Stadtfest / Event vor Ort gesehen</option>
-            <option>KI-Assistent</option>
-            <option>Sonstiges</option>
-          </select>
+          <div class="form-section-lbl">Wie bist du auf uns aufmerksam geworden? *</div>
+          <div>
+            <select class="fi" id="f-aufmerksam" data-required="true" onchange="aufmerksamUmschalten(this)">
+              <option value="" disabled selected>Bitte auswählen</option>
+              <option>Google</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Kleinanzeigen</option>
+              <option>Freunde &amp; Familie</option>
+              <option>Stadtfest / Event vor Ort gesehen</option>
+              <option>KI-Assistent</option>
+              <option>Sonstiges</option>
+            </select>
+            <div class="fi-err">Bitte wähle aus, wie du auf uns aufmerksam geworden bist.</div>
+          </div>
+          <div id="f-aufmerksam-sonst-wrap" style="display:none;margin-top:.6rem">
+            <input class="fi" type="text" id="f-aufmerksam-sonst" placeholder="Wodurch genau? *" maxlength="120">
+            <div class="fi-err">Bitte schreib kurz, wodurch du auf uns aufmerksam geworden bist.</div>
+          </div>
 
           <textarea class="fi" placeholder="Nachricht, für Fragen und Anmerkungen"></textarea>
           <button class="btn-submit" type="submit">Anfrage senden</button>
@@ -4835,6 +4842,24 @@ function openCatFor(moduleValue){
   }
 }
 
+// Blendet das Freitextfeld ein, sobald "Sonstiges" gewählt ist, und macht es dann zur Pflicht
+function aufmerksamUmschalten(sel){
+  const wrap = document.getElementById('f-aufmerksam-sonst-wrap');
+  const txt  = document.getElementById('f-aufmerksam-sonst');
+  if(!wrap || !txt) return;
+  const sonstiges = sel.value === 'Sonstiges';
+  wrap.style.display = sonstiges ? '' : 'none';
+  if(sonstiges){
+    txt.dataset.required = 'true';
+  } else {
+    delete txt.dataset.required;
+    txt.value = '';
+    txt.classList.remove('err');
+    const err = wrap.querySelector('.fi-err');
+    if(err) err.classList.remove('show');
+  }
+}
+
 async function handleSubmit(e){
   e.preventDefault();
   const form = document.getElementById('contactForm');
@@ -4946,9 +4971,14 @@ async function handleSubmit(e){
   if (zwStaebeMenge && parseInt(zwStaebeMenge.value, 10) > 0) zwExtras.push('Holzstäbe (100 Stk.) ×' + zwStaebeMenge.value);
   if (form.querySelector('input[name="zuckerwatte-endreinigung"]')?.checked) zwExtras.push('Endreinigung');
 
-  // Wie aufmerksam geworden
-  const aufmerksamEl = form.querySelector('#f-aufmerksam');
-  const aufmerksam = aufmerksamEl ? aufmerksamEl.value : '';
+  // Wie aufmerksam geworden – bei "Sonstiges" zählt der Freitext
+  const aufmerksamEl   = form.querySelector('#f-aufmerksam');
+  const aufmerksamSel  = aufmerksamEl ? aufmerksamEl.value : '';
+  const aufmerksamTxt  = form.querySelector('#f-aufmerksam-sonst');
+  const aufmerksamFrei = aufmerksamTxt ? aufmerksamTxt.value.trim() : '';
+  const aufmerksam = (aufmerksamSel === 'Sonstiges' && aufmerksamFrei)
+    ? 'Sonstiges: ' + aufmerksamFrei
+    : aufmerksamSel;
 
   // FormData für Formspree zusammenbauen
   const data = new FormData();
